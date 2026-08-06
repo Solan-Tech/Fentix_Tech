@@ -37,12 +37,12 @@ Clicking a category pill (`All`, `On Sale`, `Sofa`, `Hanging Light`) instantly r
 The search icon in the navbar opens a search bar that filters products by name in real time, combined with the active category filter.
 
 ## Running Locally
-Just open `index.html` in a browser, or serve the folder with any static server, e.g.:
+Just open `index.html` in a browser
 
 
 ```
 
 ## Deploying
-This is a fully static site — drag-and-drop the folder into Netlify, or run:
+This is deployed on vercel
 
 ```
