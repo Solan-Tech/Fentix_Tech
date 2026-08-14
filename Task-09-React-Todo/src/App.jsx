@@ -9,7 +9,8 @@ function App() {
   const [editId, setEditId] = useState(null);
 
   useEffect(() => {
-    const savedTodos = JSON.parse(localStorage.getItem("todos")) || [];
+    const savedTodos =
+      JSON.parse(localStorage.getItem("todos")) || [];
     setTodos(savedTodos);
   }, []);
 
@@ -21,31 +22,37 @@ function App() {
     if (editId) {
       setTodos(
         todos.map((todo) =>
-          todo.id === editId ? { ...todo, text } : todo
+          todo.id === editId
+            ? { ...todo, text }
+            : todo
         )
       );
       setEditId(null);
     } else {
-      setTodos([
-        ...todos,
-        {
-          id: Date.now(),
-          text,
-          completed: false,
-        },
-      ]);
+      const newTodo = {
+        id: Date.now(),
+        text,
+        completed: false,
+      };
+
+      setTodos([...todos, newTodo]);
     }
   };
 
   const deleteTodo = (id) => {
-    setTodos(todos.filter((todo) => todo.id !== id));
+    setTodos(
+      todos.filter((todo) => todo.id !== id)
+    );
   };
 
   const toggleComplete = (id) => {
     setTodos(
       todos.map((todo) =>
         todo.id === id
-          ? { ...todo, completed: !todo.completed }
+          ? {
+              ...todo,
+              completed: !todo.completed,
+            }
           : todo
       )
     );
@@ -56,18 +63,29 @@ function App() {
   };
 
   const filteredTodos = todos.filter((todo) => {
-    if (filter === "completed") return todo.completed;
-    if (filter === "pending") return !todo.completed;
+    if (filter === "completed")
+      return todo.completed;
+
+    if (filter === "pending")
+      return !todo.completed;
+
     return true;
   });
 
-  return (
-    <div className="app-container">
-      <div className="todo-card">
+  const completedTasks =
+    todos.filter((todo) => todo.completed).length;
 
-        <h1>TaskFlow Pro</h1>
+  const pendingTasks =
+    todos.filter((todo) => !todo.completed).length;
+
+  return (
+    <div className="app">
+      <div className="todo-container">
+
+        <h1>🚀 TaskFlow Pro</h1>
+
         <p className="subtitle">
-          Smart React To-Do Manager
+          Smart React To-Do Manager with Local Storage
         </p>
 
         <TodoForm
@@ -77,29 +95,76 @@ function App() {
         />
 
         <div className="filters">
-          <button onClick={() => setFilter("all")}>
-            All
+
+          <button
+            className={
+              filter === "all" ? "active" : ""
+            }
+            onClick={() => setFilter("all")}
+          >
+            All Tasks
           </button>
 
-          <button onClick={() => setFilter("completed")}>
+          <button
+            className={
+              filter === "completed"
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              setFilter("completed")
+            }
+          >
             Completed
           </button>
 
-          <button onClick={() => setFilter("pending")}>
+          <button
+            className={
+              filter === "pending"
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              setFilter("pending")
+            }
+          >
             Pending
           </button>
+
         </div>
 
         <div className="todo-list">
-          {filteredTodos.map((todo) => (
-            <TodoItem
-              key={todo.id}
-              todo={todo}
-              deleteTodo={deleteTodo}
-              toggleComplete={toggleComplete}
-              editTodo={editTodo}
-            />
-          ))}
+
+          {filteredTodos.length === 0 ? (
+            <div className="empty-message">
+              No tasks found.
+            </div>
+          ) : (
+            filteredTodos.map((todo) => (
+              <TodoItem
+                key={todo.id}
+                todo={todo}
+                deleteTodo={deleteTodo}
+                toggleComplete={toggleComplete}
+                editTodo={editTodo}
+              />
+            ))
+          )}
+
+        </div>
+
+        <div className="stats">
+          <span>
+            📋 Total Tasks: {todos.length}
+          </span>
+
+          <span>
+             Completed: {completedTasks}
+          </span>
+
+          <span>
+            ⏳ Pending: {pendingTasks}
+          </span>
         </div>
 
       </div>
