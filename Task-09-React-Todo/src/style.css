@@ -1,0 +1,182 @@
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b);
+min-height:100vh;
+}
+
+.app-container{
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px 20px;
+min-height:100vh;
+}
+
+.todo-card{
+width:100%;
+max-width:700px;
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+.todo-card h1{
+text-align:center;
+font-size:2.5rem;
+margin-bottom:10px;
+}
+
+.subtitle{
+text-align:center;
+color:gray;
+margin-bottom:25px;
+}
+
+.todo-form{
+display:flex;
+gap:10px;
+margin-bottom:25px;
+}
+
+.todo-form input{
+flex:1;
+padding:15px;
+border:2px solid #ddd;
+border-radius:12px;
+}
+
+.todo-form button{
+padding:15px 25px;
+border:none;
+background:#2563eb;
+color:white;
+border-radius:12px;
+cursor:pointer;
+}
+
+.filters{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-bottom:20px;
+flex-wrap:wrap;
+}
+
+.filters button{
+padding:10px 20px;
+border:none;
+background:#e5e7eb;
+border-radius:10px;
+cursor:pointer;
+}
+
+.todo-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+margin-bottom:12px;
+background:#f8fafc;
+border-radius:12px;
+}
+
+.actions{
+display:flex;
+gap:8px;
+}
+
+.actions button{
+border:none;
+padding:8px 12px;
+cursor:pointer;
+border-radius:8px;
+}
+
+.completed{
+text-decoration:line-through;
+color:gray;
+}
+
+@media(max-width:768px){
+
+.todo-form{
+flex-direction:column;
+}
+
+.todo-form button{
+width:100%;
+}
+
+.todo-item{
+flex-direction:column;
+gap:10px;
+text-align:center;
+}
+@media (max-width: 992px) {
+
+  .todo-card{
+    max-width: 90%;
+    padding: 25px;
+  }
+
+  .todo-card h1{
+    font-size: 2rem;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .app-container{
+    padding: 20px 10px;
+  }
+
+  .todo-card{
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .todo-form{
+    flex-direction: column;
+  }
+
+  .todo-form input,
+  .todo-form button{
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .todo-card h1{
+    font-size: 1.6rem;
+  }
+
+  .subtitle{
+    font-size: 0.9rem;
+  }
+
+  .filters{
+    flex-direction: column;
+  }
+
+  .filters button{
+    width: 100%;
+  }
+
+  .todo-item{
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .actions{
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+}
+
+}
